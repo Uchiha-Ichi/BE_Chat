@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:16
+    container_name: nestjs_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: chat_widget    # Khớp với ConfigServiceKeys.DB_USERNAME
+      POSTGRES_PASSWORD: 123456 # Khớp với ConfigServiceKeys.DB_PASSWORD
+      POSTGRES_DB: chat_widget_db        # Khớp với ConfigServiceKeys.DB_NAME
+    ports:
+      - '5432:5432'              # Map port từ máy bạn vào Docker
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:

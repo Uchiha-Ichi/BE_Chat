@@ -1,0 +1,2 @@
+export { PaginationFilter } from './PaginationFilter';
+ 
